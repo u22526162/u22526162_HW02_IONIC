@@ -3,6 +3,7 @@ import { AuthenticationService } from './services/authentication.service';
 import { Router } from '@angular/router';
 import { User } from './models/user.model';
 import { Icon } from 'ionicons/dist/types/components/icon/icon';
+import { inject } from '@angular/core';
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -10,7 +11,6 @@ import { Icon } from 'ionicons/dist/types/components/icon/icon';
   standalone: false,
 })
 export class AppComponent {
-  public authService!: AuthenticationService;
   public isLoggedIn!: boolean;
   public currentUser !: User | null;
   public LoggedInAppPages = [
@@ -24,6 +24,13 @@ export class AppComponent {
     {title: 'Sign Up', url: '/sign-up', icon: 'document-text'},
   ];
   constructor() {
+  }
+  private get authService(): AuthenticationService {
+    return inject(AuthenticationService);
+  }
+
+  private get router(): Router {
+    return inject(Router);
   }
   ngOnInit() {
     this.authService.currentUser$.subscribe(user => {

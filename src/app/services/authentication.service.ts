@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Storage } from '@ionic/storage-angular';
 import { BehaviorSubject } from 'rxjs';
-import { User, Workout, Exercise } from '../models/user.model';
+import { User, Workout } from '../models/user.model';
 
 @Injectable({
   providedIn: 'root'
@@ -16,8 +16,7 @@ export class AuthenticationService {
   }
 
   private async initStorage() {
-    const storage = new Storage();
-    this._storage = await storage.create();
+    this._storage = await new Storage().create();
     this.checkAuthState();
   }
 
@@ -52,25 +51,41 @@ export class AuthenticationService {
     return await this._storage?.get('currentUser');
   }
 
-  public async register(user: Omit<User,'workouts'>): Promise<void> {
+  public async register(userData: Omit<User, 'workouts'>): Promise<void> {
     const users: User[] = (await this._storage?.get('users')) || [];
 
-    if (users.some(u => u.email === user.email)) {
-      throw new Error('Email already exists');
+    if (users.some(u => u.email === userData.email)) {
+      throw new Error('Email already registered');
     }
 
     const newUser: User = {
-      ...user,
-      workouts: [],
+      ...userData,
+      workouts: [] // Initialize empty workouts array
     };
 
-    users.push(newUser);
-    await this._storage?.set('users', users);
+    await this._storage?.set('users', [...users, newUser]);
   }
 
-  public async getWorkouts(userEmail: string): Promise<Workout[]> {
+  public async addWorkout(userEmail: string, workout: Omit<Workout, 'id' | 'progress' | 'sessionsCompleted'>): Promise<void> {
     const users: User[] = (await this._storage?.get('users')) || [];
-    const user = users.find(u => u.email === userEmail);
-    return user?.workouts || [];
+    const userIndex = users.findIndex(u => u.email === userEmail);
+
+    if (userIndex > -1) {
+      const newWorkout: Workout = {
+        ...workout,
+        id: Date.now().toString(),
+        progress: 'not started',
+        sessionsCompleted: 0
+      };
+
+      users[userIndex].workouts.push(newWorkout);
+      await this._storage?.set('users', users);
+
+      // Update current user if it's the logged-in user
+      const currentUser = await this.getCurrentUser();
+      if (currentUser?.email === userEmail) {
+        this.currentUserSubject.next(users[userIndex]);
+      }
+    }
   }
 }
