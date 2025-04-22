@@ -1,0 +1,26 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Sign Up</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <form (ngSubmit)="registration()" [formGroup]="registrationForm">
+    <ion-item>
+      <ion-label position="stacked" style="padding-top: 3px;">Name</ion-label>
+      <ion-input type="text" formControlName="name"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Email</ion-label>
+      <ion-input type="email" formControlName="email"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Password</ion-label>
+      <ion-input type="password" formControlName="password"></ion-input>
+    </ion-item>
+    <ion-button type="submit" expand="block">Sign up</ion-button>
+  </form>
+  <div class="navigation-link">
+    <ion-button fill="clear" routerLink="/login">Already have an Account? Login</ion-button>
+  </div>
+</ion-content>

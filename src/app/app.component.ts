@@ -1,4 +1,8 @@
 import { Component } from '@angular/core';
+import { AuthenticationService } from './services/authentication.service';
+import { Router } from '@angular/router';
+import { User } from './models/user.model';
+import { Icon } from 'ionicons/dist/types/components/icon/icon';
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -6,14 +10,32 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class AppComponent {
-  public appPages = [
-    { title: 'Inbox', url: '/folder/inbox', icon: 'mail' },
-    { title: 'Outbox', url: '/folder/outbox', icon: 'paper-plane' },
-    { title: 'Favorites', url: '/folder/favorites', icon: 'heart' },
-    { title: 'Archived', url: '/folder/archived', icon: 'archive' },
-    { title: 'Trash', url: '/folder/trash', icon: 'trash' },
-    { title: 'Spam', url: '/folder/spam', icon: 'warning' },
+  public authService!: AuthenticationService;
+  public isLoggedIn!: boolean;
+  public currentUser !: User | null;
+  public LoggedInAppPages = [
+
+    { title: 'Workouts', url: '/workout-list', icon: 'barbell' },
+    { title: 'Progress', url: '/progress', icon: 'trending-up'},
+    { title: 'Log out', url: '/login', icon: 'log-out', click: () => this.appLogout() },
   ];
-  public labels = ['Family', 'Friends', 'Notes', 'Work', 'Travel', 'Reminders'];
-  constructor() {}
+  public LoggedOutAppPages = [
+    {title: 'Login', url: '/login', icon: 'log-in'},
+    {title: 'Sign Up', url: '/sign-up', icon: 'document-text'},
+  ];
+  constructor() {
+  }
+  ngOnInit() {
+    this.authService.currentUser$.subscribe(user => {
+      this.currentUser = user;
+    });
+    this.authService.getCurrentUser().then(user => {
+      this.currentUser = user;
+    });  }
+
+  appLogout() {
+    this.authService.logout();
+    this.currentUser = null;
+
+  }
 }
