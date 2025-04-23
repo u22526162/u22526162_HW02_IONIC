@@ -2,6 +2,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { User, Workout, Exercise } from '../models/user.model';
 import { ActivatedRoute } from '@angular/router';
 import { StorageService } from '../services/storage.service';
+import { AuthenticationService } from '../services/authentication.service';
 @Component({
   selector: 'app-progress',
   templateUrl: './progress.page.html',
@@ -12,12 +13,29 @@ export class ProgressPage implements OnInit {
   workout!: Workout;
   private activatedRoute = inject(ActivatedRoute);
   private storageService = inject(StorageService);
-
+  private authService = inject(AuthenticationService);
   ngOnInit() {
     const workoutId = this.activatedRoute.snapshot.paramMap.get('id');
     if (workoutId) {
       const workout = this.storageService.getWorkoutById(workoutId);
       if (workout) this.workout = workout;
+    }
+  }
+  async resetProgress() {
+    if (this.workout) {
+      this.workout.progress = 'Not started';
+      this.workout.sessionsCompleted = 0;
+      await this.saveWorkout();
+    }
+  }
+
+  private async saveWorkout() {
+    const user = await this.authService.getCurrentUser();
+    if (user) {
+      const updatedWorkouts = user.workouts.map(w =>
+        w.id === this.workout.id ? this.workout : w
+      );
+      await this.authService.updateUserWorkouts(updatedWorkouts);
     }
   }
 }

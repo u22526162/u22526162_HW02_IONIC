@@ -8,14 +8,17 @@
   @if (workout) {
     <ion-card>
       <ion-card-header>
-        <ion-card-title>{{ workout.name }}</ion-card-title>
-        <ion-card-subtitle>
-          {{ workout.name }} - {{ workout.progress }}
-        </ion-card-subtitle>
+        <ion-card-title>{{ workout.name }} - {{ workout.progress }}</ion-card-title>
       </ion-card-header>
-
+      <ion-button expand="block" color="primary" (click)="resetProgress()">
+            <ion-icon slot="start" name="refresh-circle"></ion-icon>
+            Reset Progress
+          </ion-button>
       <ion-card-content>
-
+        <ion-button expand="block" color="primary" routerLink="/workout-list" routerDirection="forward">
+          <ion-icon slot="start" name="home"></ion-icon>
+            GO BACK TO HOME
+        </ion-button>
       </ion-card-content>
     </ion-card>
   }

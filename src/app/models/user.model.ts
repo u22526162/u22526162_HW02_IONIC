@@ -11,7 +11,7 @@ export interface Workout {
   description: string;
   exercises: Exercise[];
   duration: number;
-  progress: 'not started' | 'in progress' | 'completed';
+  progress: 'Not started' | 'In progress' | 'Completed';
   sessionsCompleted: number;
   equipment : string[];
 }

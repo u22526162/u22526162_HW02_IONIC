@@ -22,7 +22,7 @@ export class StorageService {
           { name: "Bent Over Rows", sets: 3, reps: 12 }
         ],
         duration: 45,
-        progress: "completed",
+        progress: "Not started",
         sessionsCompleted: 3,
         equipment: ["Barbell", "Bench", "Dumbbells"]
       },
@@ -35,7 +35,7 @@ export class StorageService {
           { name: "Jump Rope", sets: 3, reps: 50 }
         ],
         duration: 30,
-        progress: "in progress",
+        progress: "In progress",
         sessionsCompleted: 0,
         equipment: ["Treadmill", "Jump Rope"]
       },
@@ -49,7 +49,7 @@ export class StorageService {
           { name: "Pull-ups", sets: 3, reps: 8 }
         ],
         duration: 50,
-        progress: "not started",
+        progress: "Not started",
         sessionsCompleted: 0,
         equipment: ["Pull-up Bar"]
       },
@@ -63,7 +63,7 @@ export class StorageService {
           { name: "Calf Raises", sets: 3, reps: 15 }
         ],
         duration: 60,
-        progress: "completed",
+        progress: "Not started",
         sessionsCompleted: 0,
         equipment: ["Barbell", "Weight Plates"]
       },
@@ -77,7 +77,7 @@ export class StorageService {
           { name: "Push-ups", sets: 3, reps: 15 }
         ],
         duration: 40,
-        progress: "in progress",
+        progress: "In progress",
         sessionsCompleted: 0,
         equipment: ["Box", "Kettlebell", "Bodyweight"]
       }

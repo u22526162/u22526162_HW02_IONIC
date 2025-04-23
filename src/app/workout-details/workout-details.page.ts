@@ -29,16 +29,8 @@ export class WorkoutDetailsPage implements OnInit {
 
   async markAsCompleted() {
     if (this.workout) {
-      this.workout.progress = 'completed';
+      this.workout.progress = 'Completed';
       this.workout.sessionsCompleted += 1;
-      await this.saveWorkout();
-    }
-  }
-
-  async resetProgress() {
-    if (this.workout) {
-      this.workout.progress = 'not started';
-      this.workout.sessionsCompleted = 0;
       await this.saveWorkout();
     }
   }
