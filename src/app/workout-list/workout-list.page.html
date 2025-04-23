@@ -6,6 +6,10 @@
 
 <ion-content [fullscreen]="true">
   <ion-list>
-
+    @for (workout of userWorkouts; track $index) {
+      <ion-item [routerLink]="">
+        {{ workout.name }}
+      </ion-item>
+    }
   </ion-list>
 </ion-content>

@@ -9,7 +9,7 @@ import { Workout } from '../models/user.model';
 })
 export class WorkoutListPage implements OnInit {
   public auth !: AuthenticationService;
-  private workouts !: Workout[];
+  public userWorkouts !: Workout[];
   constructor() { }
 
   ngOnInit() {
