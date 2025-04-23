@@ -27,7 +27,7 @@ export class AppComponent implements OnInit {
     {title: 'Sign Up', url: '/sign-up', icon: 'document-text'},
   ];
   constructor() {
-    this.authService.clearStorage();
+
   }
 
 
@@ -37,15 +37,13 @@ export class AppComponent implements OnInit {
       this.isLoggedIn = !!user;
     });
 
-    const storedUser = this.authService.getStoredUser();
-    if (storedUser !== null) {
-      this.authService.logout();
-    }
+    // Force logout on app initialization
+    this.authService.logout();
   }
 
-  appLogout() {
-    this.authService.logout();
-    //this.currentUser = null;
+  async appLogout() {
+    await this.authService.logout();
     this.router.navigate(['/login']);
+    window.location.reload();
   }
 }

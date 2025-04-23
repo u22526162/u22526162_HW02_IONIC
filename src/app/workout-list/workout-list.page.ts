@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthenticationService } from '../services/authentication.service';
-import { Workout } from '../models/user.model';
+import { User, Workout } from '../models/user.model';
 @Component({
   selector: 'app-workout-list',
   templateUrl: './workout-list.page.html',

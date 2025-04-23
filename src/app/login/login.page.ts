@@ -30,6 +30,7 @@ export class LoginPage implements OnInit {
     try {
       const success = await this.auth.login(email!, password!);
       if (success) {
+        this.loginForm.reset();
         this.router.navigate(['/workout-list']);
       } else {
         alert('Invalid credentials');
