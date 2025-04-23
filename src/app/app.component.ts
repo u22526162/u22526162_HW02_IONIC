@@ -12,7 +12,7 @@ import { AsyncPipe } from '@angular/common';
   standalone: false,
 })
 export class AppComponent implements OnInit {
-  public isLoggedIn!: boolean;
+  public isLoggedIn = false;
   public currentUser !: User | null;
   public authService = inject(AuthenticationService);
   private router = inject(Router);
@@ -37,13 +37,14 @@ export class AppComponent implements OnInit {
       this.isLoggedIn = !!user;
     });
 
-    // Force logout on app initialization
-    this.authService.logout();
+    localStorage.removeItem('currentUser');
   }
 
   async appLogout() {
     await this.authService.logout();
-    this.router.navigate(['/login']);
-    window.location.reload();
+    this.router.navigate(['/login']).then(() => {
+      window.location.reload(); // Ensures complete state reset
+    });
+    this.isLoggedIn = !this.isLoggedIn;
   }
 }

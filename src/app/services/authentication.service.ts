@@ -2,13 +2,16 @@ import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { User, Workout } from '../models/user.model';
 import { StorageService } from './storage.service';
+import { Router } from '@angular/router';
 @Injectable({
   providedIn: 'root'
 })
 export class AuthenticationService {
-  private currentUserSubject = new BehaviorSubject<User | null>(null);
+  public isLoggingOut : boolean = false;
+  public currentUserSubject = new BehaviorSubject<User | null>(null);
   public currentUser$ = this.currentUserSubject.asObservable();
   private defaultWorkouts = inject(StorageService);
+  private router = inject(Router);
   constructor() {
     this.initStorage();
   }
@@ -27,12 +30,17 @@ export class AuthenticationService {
   }
 
   public async logout(): Promise<void> {
-    this.removeFromLocalStorage('currentUser');
-    this.currentUserSubject.next(null);
-  }
+    this.isLoggingOut = true;
 
-  // public async clearStorage(): Promise<void> {
-  // }
+    try {
+      localStorage.removeItem('currentUser');
+      this.currentUserSubject.next(null);
+      await this.router.navigate(['/login']);
+      window.location.reload();
+    } finally {
+      this.isLoggingOut = false;
+    }
+  }
 
   public async getCurrentUser(): Promise<User | null> {
     return this.getFromLocalStorage('currentUser');
@@ -49,8 +57,13 @@ export class AuthenticationService {
     if (user) {
       this.saveToLocalStorage('currentUser', user);
       this.currentUserSubject.next(user);
+      if (!user.workouts || user.workouts.length === 0) {
+        user.workouts = await this.defaultWorkouts.getInitialWorkouts();
+        this.saveToLocalStorage('users', users);
+      }
       return true;
     }
+
     return false;
   }
 
@@ -84,4 +97,5 @@ export class AuthenticationService {
   private removeFromLocalStorage(key: string): void {
     localStorage.removeItem(key);
   }
+
 }

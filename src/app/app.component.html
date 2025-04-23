@@ -6,7 +6,7 @@
           <ion-list-header>GetFit</ion-list-header>
           <ion-note *ngIf="currentUser">{{ currentUser.name }}</ion-note>
           <br>
-          @if (currentUser) {
+          @if (isLoggedIn === true) {
           @for (p of LoggedInAppPages; track p; let i = $index) {
             <ion-menu-toggle auto-hide="false">
               <ion-item routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
@@ -14,7 +14,7 @@
                 <ion-label>{{ p.title }}</ion-label>
               </ion-item>
             </ion-menu-toggle>
-          }} @else {
+          }} @else if (isLoggedIn === false) {
             @for (p of LoggedOutAppPages; track p; let i = $index) {
             <ion-menu-toggle auto-hide="false">
               <ion-item routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
