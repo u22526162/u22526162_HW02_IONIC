@@ -1,6 +1,6 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>Workout Details</ion-title>
+    <ion-title>{{ workout.name }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -9,22 +9,38 @@
     <ion-card>
       <ion-card-header>
         <ion-card-title>{{ workout.name }}</ion-card-title>
-        <ion-card-subtitle>
-          {{ workout.type }} • {{ workout.duration }} mins
-        </ion-card-subtitle>
       </ion-card-header>
 
       <ion-card-content>
+        {{ workout.description }}
         <ion-list>
+          <ion-item>Exercises:
           @for (exercise of workout.exercises; track exercise.name) {
-            <ion-item>
-              <ion-label>
-                {{ exercise.name }}: {{ exercise.sets }} sets × {{ exercise.reps }} reps
-              </ion-label>
-            </ion-item>
+                {{ exercise.name }} <span *ngIf="!$last">,&nbsp;</span>
           }
+        </ion-item>
+        <ion-item>
+          Duration: {{ workout.duration }}
+        </ion-item>
+        <ion-item>
+          Equipment: @for (equipment of workout.equipment; track $index) {
+            {{ equipment }} <span *ngIf="!$last">,&nbsp;</span>
+          }
+        </ion-item>
         </ion-list>
+        <ion-button expand="block" (click)="markAsCompleted()">
+            <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+            MARK AS COMPLETED
+          </ion-button>
       </ion-card-content>
     </ion-card>
+    <ion-button expand="block" color="primary" routerLink="/workout-list" routerDirection="forward">
+      <ion-icon slot="start" name="home"></ion-icon>
+        GO BACK TO HOME
+    </ion-button>
+    <ion-button expand="block" color="primary" routerLink="/progress/{{workout.id}}" routerDirection="forward">
+      <ion-icon slot="start" name="stats-chart"></ion-icon>
+        VIEW PROGRESS
+    </ion-button>
   }
 </ion-content>

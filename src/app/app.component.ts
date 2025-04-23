@@ -19,7 +19,6 @@ export class AppComponent implements OnInit {
   public LoggedInAppPages = [
 
     { title: 'Workouts', url: '/workout-list', icon: 'barbell' },
-    { title: 'Progress', url: '/progress', icon: 'trending-up'},
     { title: 'Log out', url: '/login', icon: 'log-out', click: () => this.appLogout() },
   ];
   public LoggedOutAppPages = [

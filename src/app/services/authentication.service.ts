@@ -98,4 +98,22 @@ export class AuthenticationService {
     localStorage.removeItem(key);
   }
 
+  public async updateUserWorkouts(workouts: Workout[]): Promise<void> {
+    const user = await this.getCurrentUser();
+    if (!user) return;
+
+    const users: User[] = this.getFromLocalStorage('users') || [];
+    const updatedUser: User = {
+      ...user,
+      workouts
+    };
+
+    const updatedUsers = users.map(u =>
+      u.email === updatedUser.email ? updatedUser : u
+    );
+
+    this.saveToLocalStorage('users', updatedUsers);
+    this.saveToLocalStorage('currentUser', updatedUser);
+    this.currentUserSubject.next(updatedUser);
+  }
 }

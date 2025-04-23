@@ -4,5 +4,19 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content>
+  @if (workout) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>{{ workout.name }}</ion-card-title>
+        <ion-card-subtitle>
+          {{ workout.name }} - {{ workout.progress }}
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+
+      </ion-card-content>
+    </ion-card>
+  }
 </ion-content>

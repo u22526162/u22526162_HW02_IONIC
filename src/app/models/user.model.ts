@@ -8,11 +8,12 @@ export interface User {
 export interface Workout {
   id: string;
   name: string;
-  type: 'strength' | 'cardio' | 'hybrid';
+  description: string;
   exercises: Exercise[];
   duration: number;
   progress: 'not started' | 'in progress' | 'completed';
   sessionsCompleted: number;
+  equipment : string[];
 }
 
 export interface Exercise {
