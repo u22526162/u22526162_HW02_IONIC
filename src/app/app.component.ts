@@ -1,18 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AuthenticationService } from './services/authentication.service';
 import { Router } from '@angular/router';
 import { User } from './models/user.model';
 import { Icon } from 'ionicons/dist/types/components/icon/icon';
 import { inject } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss'],
   standalone: false,
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   public isLoggedIn!: boolean;
   public currentUser !: User | null;
+  public authService = inject(AuthenticationService);
+  private router = inject(Router);
   public LoggedInAppPages = [
 
     { title: 'Workouts', url: '/workout-list', icon: 'barbell' },
@@ -24,25 +27,25 @@ export class AppComponent {
     {title: 'Sign Up', url: '/sign-up', icon: 'document-text'},
   ];
   constructor() {
-  }
-  private get authService(): AuthenticationService {
-    return inject(AuthenticationService);
+    this.authService.clearStorage();
   }
 
-  private get router(): Router {
-    return inject(Router);
-  }
+
   ngOnInit() {
     this.authService.currentUser$.subscribe(user => {
       this.currentUser = user;
+      this.isLoggedIn = !!user;
     });
-    this.authService.getCurrentUser().then(user => {
-      this.currentUser = user;
-    });  }
+
+    const storedUser = this.authService.getStoredUser();
+    if (storedUser !== null) {
+      this.authService.logout();
+    }
+  }
 
   appLogout() {
     this.authService.logout();
-    this.currentUser = null;
-
+    //this.currentUser = null;
+    this.router.navigate(['/login']);
   }
 }

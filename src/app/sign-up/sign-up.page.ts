@@ -28,19 +28,15 @@ export class SignUpPage implements OnInit {
   async registration() {
     if (this.registrationForm.invalid) return;
 
-    const user = {
-      id: Date.now().toString(),
-      name: this.registrationForm.value.name,
-      email: this.registrationForm.value.email,
-      password: this.registrationForm.value.password,
-    };
-
     try {
-      await this.auth.register(user);
-      await this.auth.login(user.email, user.password);
+      await this.auth.register({
+        name: this.registrationForm.value.name,
+        email: this.registrationForm.value.email,
+        password: this.registrationForm.value.password
+      });
       this.router.navigate(['/workout-list']);
     } catch (error) {
-      console.error('Registration failed:', error);
+      alert(error instanceof Error ? error.message : 'Registration failed');
     }
   }
 

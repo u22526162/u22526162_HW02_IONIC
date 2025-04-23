@@ -26,6 +26,16 @@ export class LoginPage implements OnInit {
   async login() {
     if (this.loginForm.invalid) return;
     const { email, password } = this.loginForm.value;
-    await this.auth.login(email!, password!);
+
+    try {
+      const success = await this.auth.login(email!, password!);
+      if (success) {
+        this.router.navigate(['/workout-list']);
+      } else {
+        alert('Invalid credentials');
+      }
+    } catch (error) {
+      console.error('Login failed:', error);
+    }
   }
 }

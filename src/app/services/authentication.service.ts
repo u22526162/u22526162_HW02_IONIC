@@ -30,6 +30,25 @@ export class AuthenticationService {
     return !!user;
   }
 
+  public async logout(): Promise<void> {
+    await this._storage?.remove('currentUser');
+    this.currentUserSubject.next(null);
+    await this._storage?.set('users', (await this._storage?.get('users')) || []);
+  }
+
+  public async clearStorage(): Promise<void> {
+    await this._storage?.clear();
+    this.currentUserSubject.next(null);
+  }
+
+  public async getCurrentUser(): Promise<User | null> {
+    return await this._storage?.get('currentUser') ?? null;
+  }
+
+  public async getStoredUser(): Promise<User | null> {
+    return await this._storage?.get('currentUser');
+  }
+
   public async login(email: string, password: string): Promise<boolean> {
     const users: User[] = (await this._storage?.get('users')) || [];
     const user = users.find(u => u.email === email && u.password === password);
@@ -42,28 +61,20 @@ export class AuthenticationService {
     return false;
   }
 
-  public async logout(): Promise<void> {
-    await this._storage?.remove('currentUser');
-    this.currentUserSubject.next(null);
-  }
-
-  public async getCurrentUser(): Promise<User | null> {
-    return await this._storage?.get('currentUser');
-  }
-
   public async register(userData: Omit<User, 'workouts'>): Promise<void> {
     const users: User[] = (await this._storage?.get('users')) || [];
 
     if (users.some(u => u.email === userData.email)) {
-      throw new Error('Email already registered');
+      throw new Error('Email already exists');
     }
 
     const newUser: User = {
       ...userData,
-      workouts: [] // Initialize empty workouts array
+      workouts: []
     };
 
     await this._storage?.set('users', [...users, newUser]);
+    await this.login(newUser.email, newUser.password); // Auto-login after registration
   }
 
   public async addWorkout(userEmail: string, workout: Omit<Workout, 'id' | 'progress' | 'sessionsCompleted'>): Promise<void> {
