@@ -19,7 +19,7 @@ const routes: Routes = [
     canActivate: [nonAuthGuard]
   },
   {
-    path: 'progress',
+    path: 'progress/:id',
     loadChildren: () => import('./progress/progress.module').then( m => m.ProgressPageModule),
     canActivate: [authGuard]
   },
