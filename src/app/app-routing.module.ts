@@ -29,7 +29,7 @@ const routes: Routes = [
     canActivate: [nonAuthGuard]
   },
   {
-    path: 'workout-details',
+    path: 'workout-details/:id',
     loadChildren: () => import('./workout-details/workout-details.module').then( m => m.WorkoutDetailsPageModule),
     canActivate: [authGuard]
   }

@@ -78,4 +78,15 @@ export class StorageService {
       }
     ];
   }
+
+  updateWorkout(workoutId: string, updates: Partial<Workout>) {
+    const workout = this.defaultWorkoutsList.find(w => w.id === workoutId);
+    if (workout) {
+      Object.assign(workout, updates);
+    }
+  }
+
+  public getWorkoutById(id: string): Workout | undefined {
+    return this.defaultWorkoutsList.find(w => w.id === id);
+  }
 }

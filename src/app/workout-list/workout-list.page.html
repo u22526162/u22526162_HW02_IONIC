@@ -7,7 +7,7 @@
 <ion-content [fullscreen]="true">
   <ion-list>
     @for (workout of userWorkouts; track $index) {
-      <ion-item [routerLink]="">
+      <ion-item slot="end" lines="none" [routerLink]="['/workout-details', workout.id]" (click)="$event.stopPropagation()">
         {{ workout.name }}
       </ion-item>
     }

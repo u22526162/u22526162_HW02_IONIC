@@ -1,5 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { User, Workout, Exercise } from '../models/user.model';
+import { ActivatedRoute } from '@angular/router';
+import { StorageService } from '../services/storage.service';
 @Component({
   selector: 'app-workout-details',
   templateUrl: './workout-details.page.html',
@@ -7,15 +9,16 @@ import { User, Workout, Exercise } from '../models/user.model';
   standalone: false,
 })
 export class WorkoutDetailsPage implements OnInit {
-  public exercises !: Exercise[];
-  public workout !: Workout;
-  constructor() {
-   }
+  workout!: Workout;
+  private activatedRoute = inject(ActivatedRoute);
+  private storageService = inject(StorageService);
 
   ngOnInit() {
-    this.workout;
-
-    this.exercises = this.workout.exercises;
+    const workoutId = this.activatedRoute.snapshot.paramMap.get('id');
+    if (workoutId) {
+      const workout = this.storageService.getWorkoutById(workoutId);
+      if (workout) this.workout = workout;
+    }
   }
 
 }

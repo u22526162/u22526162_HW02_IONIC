@@ -5,7 +5,7 @@ import { WorkoutDetailsPage } from './workout-details.page';
 
 const routes: Routes = [
   {
-    path: '/:userID/:WorkoutID',
+    path: '',
     component: WorkoutDetailsPage
   }
 ];
