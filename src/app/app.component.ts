@@ -17,9 +17,8 @@ export class AppComponent implements OnInit {
   public authService = inject(AuthenticationService);
   private router = inject(Router);
   public LoggedInAppPages = [
-
     { title: 'Workouts', url: '/workout-list', icon: 'barbell' },
-    { title: 'Log out', url: '/login', icon: 'log-out', click: () => this.appLogout() },
+    //{ title: 'Log out', url: '/login', icon: 'log-out', click: () => this.appLogout() },
   ];
   public LoggedOutAppPages = [
     {title: 'Login', url: '/login', icon: 'log-in'},
