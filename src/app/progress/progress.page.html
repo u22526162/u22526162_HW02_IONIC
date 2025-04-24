@@ -13,8 +13,13 @@
       <ion-button expand="block" color="primary" (click)="resetProgress()">
             <ion-icon slot="start" name="refresh-circle"></ion-icon>
             Reset Progress
-          </ion-button>
+      </ion-button>
       <ion-card-content>
+        <br>
+        <ion-button expand="block" slot="start" color="primary" routerLink="/workout-details/{{ workout.id}}">
+          VIEW WORKOUT
+        </ion-button>
+        <br>
         <ion-button expand="block" color="primary" routerLink="/workout-list" routerDirection="forward">
           <ion-icon slot="start" name="home"></ion-icon>
             GO BACK TO HOME
