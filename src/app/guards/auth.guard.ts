@@ -6,4 +6,6 @@ export const authGuard: CanActivateFn = (route, state) => {
   const authService = inject(AuthenticationService);
   const router = inject(Router);
 
-  return authService.currentUserSubject.value ? true : router.parseUrl('/login');};
+  return authService.currentUserSubject.value ? true : router.parseUrl('/login');
+
+};

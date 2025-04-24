@@ -9,9 +9,8 @@ export const nonAuthGuard: CanActivateFn = (route, state) => {
   return authService.currentUser$.pipe(
     map(user => {
       if (!user) {
-        return true; // Allow access to login/signup
+        return true;
       }
-      // Redirect to home if already logged in
       return router.createUrlTree(['/workout-list']);
     })
   );};
