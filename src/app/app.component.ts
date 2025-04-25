@@ -38,7 +38,7 @@ export class AppComponent implements OnInit {
     localStorage.removeItem('currentUser');
   }
 
-  async appLogout() {
+  async appLogout() { // not currently used - old method for logout link
     await this.authService.logout();
     this.router.navigate(['/login']).then(() => {
       window.location.reload(); // Ensures complete state reset
