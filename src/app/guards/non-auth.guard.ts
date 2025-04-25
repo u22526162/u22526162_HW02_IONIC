@@ -13,4 +13,5 @@ export const nonAuthGuard: CanActivateFn = (route, state) => {
       }
       return router.createUrlTree(['/workout-list']);
     })
-  );};
+  );
+};
