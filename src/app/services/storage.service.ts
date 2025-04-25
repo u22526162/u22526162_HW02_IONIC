@@ -14,7 +14,7 @@ export class StorageService {
     this.defaultWorkoutsList = [
       {
         id: "1",
-        name: "Upper Body Strength",
+        name: "Muscle Gain Program",
         description: "A strength-focused workout targeting chest, shoulders, and back muscles.",
         exercises: [
           { name: "Bench Press", sets: 4, reps: 8 },
@@ -28,8 +28,8 @@ export class StorageService {
       },
       {
         id: "2",
-        name: "Morning Cardio Blast",
-        description: "A quick cardio session to boost metabolism and energy levels in the morning.",
+        name: "Weight Loss Program",
+        description: "A quick cardio session to boost metabolism to promote weight loss.",
         exercises: [
           { name: "Treadmill Running", sets: 1, reps: 1 },
           { name: "Jump Rope", sets: 3, reps: 50 }
@@ -41,31 +41,18 @@ export class StorageService {
       },
       {
         id: "3",
-        name: "Full Body Hybrid",
-        description: "A mix of strength and cardio exercises for a full-body workout.",
+        name: "Cardio",
+        description: "Cardio with basic strength training",
         exercises: [
           { name: "Squats", sets: 4, reps: 10 },
           { name: "Burpees", sets: 3, reps: 15 },
-          { name: "Pull-ups", sets: 3, reps: 8 }
+          { name: "Pull-ups", sets: 3, reps: 8 },
+          { name: "100m sprint", sets: 3, reps: 1 },
         ],
         duration: 50,
         progress: "Not started",
         sessionsCompleted: 0,
-        equipment: ["Pull-up Bar"]
-      },
-      {
-        id: "5",
-        name: "HIIT",
-        description: "A high-intensity circuit blending cardio and bodyweight strength moves.",
-        exercises: [
-          { name: "Box Jumps", sets: 4, reps: 10 },
-          { name: "Kettlebell Swings", sets: 3, reps: 20 },
-          { name: "Push-ups", sets: 3, reps: 15 }
-        ],
-        duration: 40,
-        progress: "In progress",
-        sessionsCompleted: 0,
-        equipment: ["Box", "Kettlebell", "Bodyweight"]
+        equipment: ["Pull-up Bar", "Running track"]
       }
     ]
   }
