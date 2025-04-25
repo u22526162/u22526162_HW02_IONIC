@@ -41,18 +41,18 @@ export class StorageService {
       },
       {
         id: "3",
-        name: "Cardio",
+        name: "Cardio Program",
         description: "Cardio with basic strength training",
         exercises: [
           { name: "Squats", sets: 4, reps: 10 },
           { name: "Burpees", sets: 3, reps: 15 },
           { name: "Pull-ups", sets: 3, reps: 8 },
-          { name: "100m sprint", sets: 3, reps: 1 },
+          { name: "100m sprint", sets: 4, reps: 1 },
         ],
         duration: 50,
         progress: "Not started",
         sessionsCompleted: 0,
-        equipment: ["Pull-up Bar", "Running track"]
+        equipment: [ "Running track", "Pull-up Bar"]
       }
     ]
   }
