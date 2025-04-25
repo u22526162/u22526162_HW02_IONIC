@@ -54,22 +54,8 @@ export class StorageService {
         equipment: ["Pull-up Bar"]
       },
       {
-        id: "4",
-        name: "Leg Day",
-        description: "A heavy lower-body workout to build leg strength and muscle endurance.",
-        exercises: [
-          { name: "Barbell Squats", sets: 5, reps: 5 },
-          { name: "Romanian Deadlifts", sets: 4, reps: 8 },
-          { name: "Calf Raises", sets: 3, reps: 15 }
-        ],
-        duration: 60,
-        progress: "Not started",
-        sessionsCompleted: 0,
-        equipment: ["Barbell", "Weight Plates"]
-      },
-      {
         id: "5",
-        name: "HIIT Circuit",
+        name: "HIIT",
         description: "A high-intensity circuit blending cardio and bodyweight strength moves.",
         exercises: [
           { name: "Box Jumps", sets: 4, reps: 10 },
