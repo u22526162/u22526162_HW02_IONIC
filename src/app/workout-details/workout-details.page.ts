@@ -30,7 +30,6 @@ export class WorkoutDetailsPage implements OnInit {
   async markAsCompleted() {
     if (this.workout) {
       this.workout.progress = 'Completed';
-      this.workout.sessionsCompleted += 1;
       await this.saveWorkout();
     }
   }

@@ -24,7 +24,6 @@ export class ProgressPage implements OnInit {
   async resetProgress() {
     if (this.workout) {
       this.workout.progress = 'Not started';
-      this.workout.sessionsCompleted = 0;
       await this.saveWorkout();
     }
   }
